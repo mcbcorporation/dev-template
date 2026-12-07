@@ -16,7 +16,7 @@ change, update this file.
 | Building for | Use |
 |---|---|
 | McB OS itself, or an internal tool that lives in/next to McB OS | **McB OS tokens** (below): Kelly Green primary |
-| BCC | Bush Construction Design System (same palette; deep green `#046838` as the brand anchor) |
+| BCC | Bush Construction Design System (same palette; Bush Green `#056839` as the brand anchor) |
 | MCB, MCI, CEC, LMM | Shared MCB palette. Lime is for **BCC and CEC only** (company brand template, 2026-09-15). |
 | OMW | OMW guidelines are expected but not available yet. Use McB OS tokens and flag it. |
 | RMT | Guidelines coming later. Use McB OS tokens and flag it. |
@@ -28,12 +28,16 @@ customer or partner sees) gets checked with Marketing before it goes live.
 
 ### Brand palette (Bush Construction Design System)
 
+Bush Green and Lime use the **company brand template** values (2026-09-15),
+which are canonical. The design system's token files still carry older
+values (`#046838`, `#99cc33`); use the values below.
+
 | Token | Hex | Role |
 |---|---|---|
-| `--green-900` | `#046838` | Deep green, logo / BCC brand anchor |
+| `--green-900` | `#056839` | Bush Green, logo / BCC brand anchor |
 | `--green-500` | `#41ad49` | Kelly Green, **McB OS primary** |
 | `--green-400` | `#15b363` | Bright green |
-| `--lime-500` | `#99cc33` | Lime accent. Sparing: highlights, active markers. **Never text on white.** |
+| `--lime-500` | `#91c33f` | Lime accent. Sparing: highlights, active markers. **Never text on white.** |
 | `--teal-900` | `#006766` | Teal, secondary / informational |
 | `--teal-700` | `#007c66` | Teal, links on hover, info |
 | `--ink-900` | `#2d2d2d` | Text |
@@ -101,9 +105,9 @@ Copy this into your app root. Don't hardcode hex values in components.
 
 :root {
   /* Palette */
-  --green-900: #046838;
+  --green-900: #056839;
   --green-500: #41ad49;
-  --lime-500: #99cc33;
+  --lime-500: #91c33f;
   --teal-700: #007c66;
   --ink-900: #2d2d2d;
   --paper-100: #eff0eb;
@@ -111,7 +115,7 @@ Copy this into your app root. Don't hardcode hex values in components.
 
   /* McB OS semantic */
   --brand: var(--green-500);
-  --brand-hover: #056839;
+  --brand-hover: var(--green-900);
   --text-on-brand: #ffffff;
   --page-bg: #f4f4f0;
   --card-bg: #ffffff;
@@ -145,10 +149,6 @@ Copy this into your app root. Don't hardcode hex values in components.
 
 ## Open questions
 
-- **Two values for "the same" green and lime.** The design system's deep
-  green is `#046838` and its lime is `#99cc33`. The company brand template
-  (2026-09-15) lists Bush Green as `#056839` and Lime as `#91c33f`. McB OS
-  uses `#056839` for hover. Which pair is canonical?
 - **Should company tools match McB OS (Kelly Green) or their own company
   brand?** This file assumes internal tools match McB OS, and BCC-branded
   work follows the BCC design system.
