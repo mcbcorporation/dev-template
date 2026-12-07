@@ -1,0 +1,1 @@
+../../mcbos-connections-manifest.md

@@ -77,10 +77,13 @@ of; leave it blank and flag it for the McB OS team instead. See
 Same spirit as this template's other open gaps — tracked, not resolved,
 don't treat the absence as "not needed":
 
-- **No automated import yet.** As of this writing, an admin still copies
-  values from this file into McB OS's Tool Manager by hand. A paste/URL
-  import feature is planned but not built — check with the McB OS team
-  before assuming otherwise.
+- **Paste import only, admin-run.** McB OS's Tool Manager has an
+  "Import manifest" dialog (added 2026-11-18): an admin pastes this file's
+  contents and it pre-fills the Add-tool form for review. The manifest
+  itself isn't stored. A company not on McB OS's list is flagged for the
+  admin, and a category that doesn't match an existing one is left for the
+  admin to pick, since category sets the icon. There's no import by URL,
+  and nothing pulls from your repo automatically.
 - **No live sync.** Once imported, `status`/`progressPercent` and
   anything else about the tool are managed in McB OS directly. Updating
   this file later does not update McB OS — there is no round-trip yet.

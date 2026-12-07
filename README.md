@@ -17,11 +17,12 @@ This template is that embedding, applied to how McB OS tools get built.
 Standards live in the scaffolding, not in a checklist someone reviews
 after the fact.
 Before you write any code
-Read these two files first. They are symlinked into `.claude/rules/`
+Read these files first. They are symlinked into `.claude/rules/`
 and are loaded automatically if you're using Claude Code:
 File	Covers
 `.claude/rules/azure-naming-standard.md`	How every Azure resource (resource groups, Data Factory, SQL, storage, Key Vault) must be named
 `.claude/rules/mcbos-pipeline-standards.md`	How data pipelines are structured, source-to-target mapping conventions, write behavior rules
+`.claude/rules/mcbos-brand-standards.md`	Brand and UI basics: McB OS colors, status colors, fonts, spacing, starter CSS — taken from the mcb-os-ui design system
 `mcbos-connections-manifest.md`	The `mcbos.manifest.json` schema every repo carries — your tool's McB OS catalog entry and what it connects to, filled in as you build
 If you're not using Claude Code, read the files directly at the paths
 above — they're the same standard either way.
