@@ -27,6 +27,14 @@ File	Covers
 If you're not using Claude Code, read the files directly at the paths
 above — they're the same standard either way.
 
+This repo is the master copy of these standards. Edit them here, at the
+repo root, and nowhere else. Every repo that uses them carries
+`.github/workflows/sync-mcbos-standards.yml`, which pulls the latest
+versions from this repo's `main` branch into its own `.claude/rules/`
+once a day (or on demand from the Actions tab). Repos created from this
+template get that workflow automatically. Local edits to a synced copy
+are overwritten on the next run.
+
 Also fill in `mcbos.manifest.json` at the repo root as you build (see
 `mcbos-connections-manifest.md` for the full field reference, and
 `mcbos.manifest.example.json` for a filled-in illustration). This is what

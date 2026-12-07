@@ -1,0 +1,59 @@
+# Keeps this repo's McB OS standards in sync with the master copy in
+# mcbcorporation/dev-template. Edit the standards THERE, not here — any local
+# edit to .claude/rules/ gets overwritten on the next run.
+#
+# Repos created from dev-template inherit this workflow automatically.
+# It does nothing inside dev-template itself (that repo is the source).
+
+name: Sync McB OS standards
+
+on:
+  schedule:
+    - cron: "0 11 * * *" # daily, ~5-6am Central
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository != 'mcbcorporation/dev-template'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull standards from dev-template
+        env:
+          SOURCE: https://raw.githubusercontent.com/mcbcorporation/dev-template/main
+          FILES: >-
+            azure-naming-standard.md
+            mcbos-pipeline-standards.md
+            mcbos-connections-manifest.md
+            mcbos-brand-standards.md
+        run: |
+          set -euo pipefail
+          mkdir -p .claude/rules
+          for f in $FILES; do
+            tmp="$(mktemp)"
+            curl -fsSL "$SOURCE/$f" -o "$tmp"
+            # Replace symlinks or stale copies with a real file.
+            rm -f ".claude/rules/$f"
+            {
+              echo "<!-- Synced from mcbcorporation/dev-template ($f). Do not edit here; edit it in dev-template. -->"
+              echo
+              cat "$tmp"
+            } > ".claude/rules/$f"
+          done
+
+      - name: Commit if anything changed
+        run: |
+          set -euo pipefail
+          git add .claude/rules
+          if git diff --cached --quiet; then
+            echo "Standards already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync McB OS standards from dev-template"
+          git push
